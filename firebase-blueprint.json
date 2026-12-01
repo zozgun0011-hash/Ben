@@ -1,0 +1,283 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public social profile for a Gizli member or creator (no PII).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "username": { "type": "string", "description": "Unique handle without @." },
+        "displayName": { "type": "string", "description": "Public display name." },
+        "bio": { "type": "string", "description": "Profile biography." },
+        "avatarEmoji": { "type": "string", "description": "Default emoji avatar." },
+        "photoUrl": { "type": "string", "description": "Optional public avatar URL." },
+        "level": { "type": "integer", "description": "RPG level (1-100)." },
+        "xp": { "type": "integer", "description": "Experience points." },
+        "rankTitle": { "type": "string", "description": "Rank title derived from level." },
+        "badges": { "type": "array", "description": "Earned badge labels (max 12)." },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "subscribersCount": { "type": "integer" },
+        "gemsBalance": { "type": "integer" },
+        "totalEarningsTry": { "type": "integer" },
+        "postsCount": { "type": "integer" },
+        "confessionsCount": { "type": "integer" },
+        "storiesCount": { "type": "integer" },
+        "premiumActive": { "type": "boolean" },
+        "creatorMode": { "type": "boolean" },
+        "subscriptionPriceTry": { "type": "integer" },
+        "profileTheme": {
+          "type": "string",
+          "enum": ["purple_dream", "pink_glow", "dark_secret", "midnight", "diamond", "neon", "royal", "lavender", "cyber"]
+        },
+        "verified": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "username", "displayName", "level", "xp", "rankTitle", "gemsBalance", "profileTheme", "visibility", "createdAt", "updatedAt"]
+    },
+    "UserPrivateState": {
+      "title": "UserPrivateState",
+      "description": "Owner-only privacy settings, daily quests, saved/unlocked IDs, and subscriptions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "whoCanMessage": { "type": "string", "enum": ["everyone", "followers", "nobody"] },
+        "whoCanAnonMessage": { "type": "string", "enum": ["everyone", "followers", "nobody"] },
+        "whoCanSeeProfile": { "type": "string", "enum": ["everyone", "followers"] },
+        "whoCanSeePosts": { "type": "string", "enum": ["everyone", "followers"] },
+        "whoCanFollow": { "type": "string", "enum": ["everyone", "approval"] },
+        "showOnlineStatus": { "type": "boolean" },
+        "showReadReceipts": { "type": "boolean" },
+        "defaultAnonymous": { "type": "boolean" },
+        "storyPrivacy": { "type": "string", "enum": ["everyone", "followers", "subscribers"] },
+        "twoFactorEnabled": { "type": "boolean" },
+        "completedQuests": { "type": "array" },
+        "savedConfessionIds": { "type": "array" },
+        "unlockedConfessionIds": { "type": "array" },
+        "subscribedCreatorIds": { "type": "array" },
+        "followedUserIds": { "type": "array" },
+        "blockedUserIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "whoCanMessage", "whoCanAnonMessage", "createdAt", "updatedAt"]
+    },
+    "Confession": {
+      "title": "Confession",
+      "description": "Anonymous or public confession, story post, or paid creator content.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarEmoji": { "type": "string" },
+        "authorLevel": { "type": "integer" },
+        "authorRank": { "type": "string" },
+        "anonymousPost": { "type": "boolean" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "previewTeaser": { "type": "string" },
+        "category": { "type": "string" },
+        "mood": { "type": "string" },
+        "moodEmoji": { "type": "string" },
+        "ageRange": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "hideLocation": { "type": "boolean" },
+        "commentsEnabled": { "type": "boolean" },
+        "messagesEnabled": { "type": "boolean" },
+        "paidContent": { "type": "boolean" },
+        "priceTry": { "type": "integer" },
+        "mediaTag": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "tipsGemsTotal": { "type": "integer" },
+        "savesCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public", "hidden", "flagged"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "authorAvatarEmoji", "authorLevel", "authorRank", "anonymousPost", "title", "content", "category", "mood", "moodEmoji", "paidContent", "priceTry", "likesCount", "commentsCount", "tipsGemsTotal", "visibility", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comment on a confession post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "confessionId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarEmoji": { "type": "string" },
+        "anonymousComment": { "type": "boolean" },
+        "text": { "type": "string" },
+        "moodEmoji": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "awardedGems": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "confessionId", "authorName", "anonymousComment", "text", "likesCount", "awardedGems", "visibility", "createdAt", "updatedAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "24-hour story with optional poll, question, or confession prompt.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarEmoji": { "type": "string" },
+        "anonymousStory": { "type": "boolean" },
+        "caption": { "type": "string" },
+        "storyType": { "type": "string", "enum": ["text", "confession", "poll", "question"] },
+        "pollOptionA": { "type": "string" },
+        "pollOptionB": { "type": "string" },
+        "pollVotesA": { "type": "integer" },
+        "pollVotesB": { "type": "integer" },
+        "bgStyle": { "type": "string", "enum": ["midnight", "lilac", "rose", "sunset", "royal"] },
+        "musicLabel": { "type": "string" },
+        "viewsCount": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "authorAvatarEmoji", "anonymousStory", "caption", "storyType", "bgStyle", "viewsCount", "likesCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct, anonymous, VIP, request, or archived messaging thread.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "senderUid": { "type": "string" },
+        "recipientUid": { "type": "string" },
+        "peerName": { "type": "string" },
+        "peerAvatarEmoji": { "type": "string" },
+        "channelTab": { "type": "string", "enum": ["messages", "anonymous", "requests", "vip", "archive"] },
+        "anonymousThread": { "type": "boolean" },
+        "lastMessage": { "type": "string" },
+        "unreadCount": { "type": "integer" },
+        "pinned": { "type": "boolean" },
+        "disappearingMode": { "type": "boolean" },
+        "onlineStatus": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "senderUid", "recipientUid", "peerName", "peerAvatarEmoji", "channelTab", "anonymousThread", "lastMessage", "unreadCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a conversation with denormalized participantUids.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["text", "anon", "gif", "snap_once", "snap_3s", "voice", "sticker"] },
+        "reactionEmoji": { "type": "string" },
+        "replyPreview": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "edited": { "type": "boolean" },
+        "ephemeralSeconds": { "type": "integer" },
+        "viewed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "participantUids", "text", "messageType", "ephemeralSeconds", "viewed", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "User notification record for followers, likes, messages, earnings, and badges.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["follower", "like", "comment", "message", "anon_message", "subscriber", "earning", "badge", "trend", "support"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "actorName": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "title", "body", "actorName", "read", "createdAt", "updatedAt"]
+    },
+    "LiveRoom": {
+      "title": "LiveRoom",
+      "description": "Live voice/chat confession room.",
+      "type": "object",
+      "properties": {
+        "hostUserId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "emoji": { "type": "string" },
+        "listenersCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["live", "ended"] },
+        "visibility": { "type": "string", "enum": ["public", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostUserId", "hostName", "title", "topic", "emoji", "listenersCount", "status", "visibility", "createdAt", "updatedAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Safety report submitted by users for moderation review.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["confession", "comment", "user", "message"] },
+        "reason": { "type": "string", "enum": ["spam", "harassment", "fraud", "inappropriate", "underage"] },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetId", "targetType", "reason", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public profiles for community discovery and global leaderboards."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateState" },
+      "description": "Owner-only privacy settings, saved items, unlocks, and quests."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Owner-only notification feed."
+    },
+    "/confessions/{confessionId}": {
+      "schema": { "$ref": "#/entities/Confession" },
+      "description": "Anonymous, public, and paid confessions."
+    },
+    "/confessions/{confessionId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Comments under each confession."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "24-hour interactive stories."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Participant-scoped messaging threads."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages within a participant-scoped conversation."
+    },
+    "/live_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/LiveRoom" },
+      "description": "Live audio/social rooms."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Safety reports for moderation."
+    }
+  }
+}

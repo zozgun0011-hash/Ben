@@ -1,0 +1,6 @@
+{
+  "name": "Gizli",
+  "description": "Gizli itiraflar, 24 saatlik hikayeler, anonim mesajlasma ve icerik uretici sosyal platformu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
